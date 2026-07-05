@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python -m pip --version)",
+      "PowerShell(python -m venv .venv; .venv\\\\Scripts\\\\python.exe -m pip install -q -r requirements.txt)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe -c \"import trader.config, trader.events, trader.data.broker, trader.data.stream, trader.data.simulator, trader.db.ledger, trader.engine.indicators, trader.engine.risk, trader.engine.strategy, trader.engine.core, trader.ui.app; print\\('all imports OK'\\)\")",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\smoke_test.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\pipeline_test.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\debug_rest.py)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\learner_test.py)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\demo_learn_check.py)",
+      "Read(//c/Users/rehan/AppData/Local/Temp/claude/C--Users-rehan-personal-proj-ai-trading-model/2baaaf59-03d3-4edf-a782-e53e81b2664b/tasks/**)",
+      "Bash(sleep 2)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\connectivity_check.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\stream_probe.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\pipeline_test.py; .venv\\\\Scripts\\\\python.exe tests\\\\eod_test.py; .venv\\\\Scripts\\\\python.exe tests\\\\learner_test.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe -c \"import sqlite3, json; db = sqlite3.connect\\('trader.db'\\); rows = db.execute\\('SELECT ts, symbol, action, confidence, taken, rationale FROM decisions ORDER BY id DESC LIMIT 8'\\).fetchall\\(\\); [print\\(r[0][:19], r[1], r[2], f'{r[3]:.2f}', 'taken' if r[4] else 'blocked', '|', r[5][:100]\\) for r in rows]; print\\('---trades---'\\); [print\\(r\\) for r in db.execute\\('SELECT symbol, side, qty, entry_price, status FROM trades ORDER BY id DESC LIMIT 5'\\).fetchall\\(\\)]\")",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\sizing_probe.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe -c \"from alpaca.trading.client import TradingClient; import os; from dotenv import load_dotenv; load_dotenv\\(\\); c = TradingClient\\(os.getenv\\('ALPACA_API_KEY'\\), os.getenv\\('ALPACA_SECRET_KEY'\\), paper=True\\); a = c.get_account\\(\\); print\\('status:', a.status\\); print\\('account_number:', a.account_number\\); print\\('created_at:', a.created_at\\); print\\('equity:', a.equity\\); print\\('last_equity:', a.last_equity\\); print\\('cash:', a.cash\\); print\\('trading_blocked:', a.trading_blocked\\); print\\('account_blocked:', a.account_blocked\\); print\\('transfers_blocked:', a.transfers_blocked\\); print\\('pattern_day_trader:', a.pattern_day_trader\\)\")",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\pipeline_test.py; .venv\\\\Scripts\\\\python.exe tests\\\\eod_test.py)",
+      "PowerShell(.venv\\\\Scripts\\\\python.exe tests\\\\position_probe.py)"
+    ]
+  }
+}
